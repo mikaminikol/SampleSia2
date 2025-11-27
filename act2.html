@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM Manipulation Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full height for centering */
+        }
+
+        .container {
+            text-align: center; /* Center the text */
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+
+        #info {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BOM Manipulation Example</h1>
+        <button id="show-browser-info">Show Browser Info</button>
+        <button onclick="redirectToFacebook()">Redirect to Facebook.com</button>
+        <div id="info"></div>
+    </div>
+
+    <script>
+        document.getElementById('show-browser-info').addEventListener('click', () => {
+            const browserInfo = `
+                Browser Name: ${navigator.appName} <br>
+                Version: ${navigator.appVersion} <br>
+                Language: ${navigator.language} <br>
+                User-Agent: ${navigator.userAgent}
+            `;
+            document.getElementById('info').innerHTML = browserInfo;
+        });
+
+        function redirectToFacebook() {
+            window.location.href = 'https://www.facebook.com/mecahmaynicole.geroche';
+        }
+    </script>
+</body>
+</html>

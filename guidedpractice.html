@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Page</title>
+    <style>
+        /* Styling the body for a clean layout */
+        body {
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Main title styles, positioned at the top center */
+        #main-title {
+            font-size: 2.5em;
+            margin: 20px auto;
+            background: rgba(138, 132, 132, 0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        /* Container for buttons */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 10px auto;
+        }
+
+        /* Button styling */
+        button {
+            font-size: 1em;
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        /* Hover effect for buttons */
+        button:hover {
+            background-color: #ff85c0;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Main Title -->
+    <div id="main-title">Hi!</div>
+
+    <!-- Buttons Container -->
+    <div class="button-container">
+        <button id="show-language">Show Browser Language</button>
+        <button id="update-title">Update Page Title</button>
+    </div>
+
+    <script>
+        // Display the browser's language using navigator
+        document.getElementById('show-language').addEventListener('click', () => {
+            const browserLanguage = navigator.language || "Language not detected";
+            alert(`Your browser language is: ${browserLanguage}`);
+        });
+
+        // Dynamically update the page title and background
+        document.getElementById('update-title').addEventListener('click', () => {
+            const newTitle = prompt('Enter a new title for the page:');
+            if (newTitle) {
+                document.title = newTitle; // Update the document title
+                document.getElementById('main-title').textContent = newTitle; // Update the title displayed on the page
+
+                // Change the background based on the title
+                const body = document.body;
+                if (newTitle.toLowerCase().includes('hello kitty')) {
+                    body.style.background = "url('https://parade.com/.image/t_share/MTkwNTc4MTE5MDU4NTMxNDUz/hello-kitty-ftr.jpg') no-repeat center center fixed";
+                } else if (newTitle.toLowerCase().includes('kuromi')) {
+                    body.style.background = "url('https://www.inkawaiishop.com/cdn/shop/collections/kuromi-460617.png?v=1694980563') no-repeat center center fixed";
+                } else {
+                    body.style.background = "url('https://images.surferseo.art/046af0ab-6e03-4ccf-916e-7f1c376627b2.png') no-repeat center center fixed";
+                }
+                body.style.backgroundSize = "cover";
+            } else {
+                alert("Title update canceled.");
+            }
+        });
+    </script>
+</body>
+</html>

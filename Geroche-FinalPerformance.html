@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikami's Gallery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('pics/kuromi.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu {
+            width: 100%;
+            height: 100px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1% 4%; 
+            background-color: #f490d5;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            z-index: 1000; 
+            padding: 1% 2%;
+        }
+
+        .logo {
+            width: 6%; 
+            max-width: 80px; 
+            cursor: pointer;
+        }
+
+        .menu ul {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px; 
+            flex-wrap: wrap;
+        }
+
+        .menu ul li {
+            list-style: none;
+            position: relative;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            color: white;
+            text-transform: uppercase;
+            padding: 0.5em 1em;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu ul li a:hover {
+            color: #000;
+        }
+
+        .menu ul li::after {
+            content: '';
+            height: 3px;
+            width: 0%;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.5s ease;
+        }
+
+        .menu ul li:hover::after {
+            width: 100%;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            margin-top: 100px; 
+        }
+
+        .main h1 {
+            font-weight: bold;
+            font-size: 5vw;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            animation: slideIn 0.7s ease-in-out; 
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .main p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            opacity: 1; 
+            animation: fadeIn 1s forwards 0.5s; 
+        }
+
+        .gallery-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            margin-bottom: 40px;
+            width: 100%; 
+            max-width: 1200px; 
+            padding: 0 20px; 
+        }
+
+        .gallery-section h2 {
+            margin-bottom: 20px;
+            font-size: 2em; 
+            opacity: 1; 
+            animation: fadeIn 1s forwards 1s;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px; 
+            width: 100%; 
+        }
+
+        .image-grid img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, opacity 0.3s; 
+            opacity: 1; 
+            animation: fadeInImage 0.5s forwards; 
+        }
+
+        @keyframes fadeInImage {
+            to { opacity: 1; }
+        }
+
+        .image-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .button-link {
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+            width: 200px;
+            padding: 1em 0;
+            border-radius: 30px;
+            border: 2px solid #f490d5;
+            color: #fff;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            background-color: transparent;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .button-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .button-link span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background-color: #f490d5;
+            z-index: -1;
+            transition: width 0.5s;
+        }
+
+        .button-link:hover span {
+            width: 100%;
+        }
+
+        .footer {
+            background-color: #f490d5;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+            font-size: 0.9em;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-in forwards 1.5s; 
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <img src="logo.png" alt="Logo" class="logo">
+        <ul>
+            <li><a href="Geroche-FinalPerformance.html">Home</a></li>
+            <li><a href="mikami.html">Contact Us</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="bio.html">Biography</a></li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <h1>Mikami's Gallery</h1>
+        <p>Explore my artworks, spanning traditional and digital mediums since the pandemic era. Enjoy!</p>
+
+        <!-- Traditional Artworks Section -->
+        <section id="traditional-gallery" class="gallery-section">
+            <h2>Traditional Artworks</h2>
+            <div class="image-grid">
+                <img src="pics/trad1.jpg" alt="Traditional Artwork 1" title="Traditional Artwork 1">
+                <img src="pics/trad2.jpg" alt="Traditional Artwork 2" title="Traditional Artwork 2">
+                <img src="pics/trad4.jpg" alt="Traditional Artwork 3" title="Traditional Artwork 3">
+            </div>
+        </section>
+
+        <!-- Digital Artworks Section -->
+        <section id="digital-gallery" class="gallery-section">
+            <h2>Digital Artworks</h2>
+            <div class="image-grid">
+                <img src="pics/digi4.jpg" alt="Digital Artwork 1" title="Digital Artwork 1">
+                <img src="pics/permission1.png" alt="Digital Artwork 2" title="Digital Artwork 2">
+                <img src="pics/digi9.jpg" alt="Digital Artwork 3" title="Digital Artwork 3">
+            </div>
+        </section>
+
+        <div class="button-container">
+            <a href="tradss.html" class="button-link">
+                <span></span>Traditional
+            </a>
+            <a href="digitals.html" class="button-link">
+                <span></span>Digital
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Mikami's Gallery. All rights reserved.</p>
+    </footer>
+</body>
+</html>

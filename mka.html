@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Me</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      background-color: #f7f7f7; 
+    }
+
+    h1 {
+  text-align: center;
+  color: #666; 
+}
+
+form {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 1px solid #000000; 
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: #f1abcd; 
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #333; 
+}
+
+input[type="text"], input[type="email"], textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc; 
+  border-radius: 10px;
+  background-color: #f2f2f2; 
+}
+
+input[type="submit"] {
+  background-color: #87ceeb; 
+  color: #fff; 
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #66d9ef; 
+}
+
+#output {
+  border: 1px solid #ddd; 
+  padding: 10px;
+  width: 50%;
+  margin: 20px auto;
+  background-color: #fff; 
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.ans {
+        border: 1px solid rgb(0, 0, 0);
+        border-radius: 20px;
+        width: 20%;
+        height: 150px;
+        margin: auto;
+        padding: 10px;
+        color: #333;
+    }
+
+p {
+        margin: auto;
+        color: #333;
+        font-weight: bold;
+        padding: 5px;
+}
+  </style>
+</head>
+<body>
+<div class="contact-form">
+  <h1>Contact Me</h1>
+  <form id="contactForm">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name"><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email"><br>
+
+    <label for="message">Message:</label><br>
+    <textarea id="message" name="message"></textarea><br><br>
+
+    <button type="submit" id="Submit"> Submit </button>
+
+    <video controls loop muted width="400" height="250">
+        <source src="videos/video1.mp4" type="video/mp4">
+    </video>
+  </form>
+  </div>
+
+    <div class="ans">
+        <p id="otp1"></p>
+        <p id="otp2"></p>
+        <p id="otp3"></p>
+    </div>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        
+        event.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        if (!name || !email || !message) {
+            alert("Please fill out all fields before submitting.");
+            return; 
+        }
+
+        document.getElementById('otp1').textContent = name;
+        document.getElementById('otp2').textContent = email;
+        document.getElementById('otp3').textContent = message;
+
+        alert("Submitted Successfully!");
+    });
+</script>
+</body>
+</html>

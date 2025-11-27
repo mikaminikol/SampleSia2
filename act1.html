@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floating Form Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://images.surferseo.art/046af0ab-6e03-4ccf-916e-7f1c376627b2.png') no-repeat center center fixed;
+            background-size: cover; /* Ensure the image covers the entire area */
+        }
+
+        #container {
+            position: relative;
+        }
+
+        button {
+            font-size: 1em;
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none; /* Hidden by default */
+            z-index: 1; /* On top of other content */
+        }
+
+        #floating-form {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 2; /* On top of the overlay */
+            border-radius: 8px;
+            display: none; /* Hidden by default */
+            border: black;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <button id="open-form">Open New Form</button>
+        
+        <div id="overlay" onclick="closeFloatingForm()"></div>
+        
+        <div id="floating-form">
+            <h2>Register Now</h2>
+            <form id="registration-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <button type="button" id="close-form" onclick="closeFloatingForm()">Close</button>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openFloatingForm() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('floating-form').style.display = 'block';
+        }
+
+        function closeFloatingForm() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('floating-form').style.display = 'none';
+        }
+
+        document.getElementById('open-form').addEventListener('click', openFloatingForm);
+
+        // Handle form submission
+        document.getElementById('registration-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Log the input data (you can replace this with your desired action)
+            console.log(`Name: ${name}, Email: ${email}`);
+
+            // Close the form after submission
+            closeFloatingForm();
+
+            // Optionally clear the form inputs
+            document.getElementById('registration-form').reset();
+        });
+    </script>
+</body>
+</html>

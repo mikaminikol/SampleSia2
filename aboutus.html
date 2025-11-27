@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .menu {
+            width: 100%;
+            height: 100px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1% 4%; 
+            background-color: #f490d5;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            z-index: 1000; 
+        }
+
+        .logo {
+            width: 6%;
+            max-width: 80px;
+            cursor: pointer;
+        }
+
+        .menu ul {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px; 
+            flex-wrap: wrap;
+        }
+
+        .menu ul li {
+            list-style: none;
+            position: relative;
+        }
+
+        .menu ul li a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #fff;
+            text-transform: uppercase;
+            padding: 0.5em 1em; 
+            font-size: 14px; 
+            transition: color 0.3s ease; 
+        }
+
+        .menu ul li a:hover {
+            color: #000; 
+        }
+
+        .menu ul li::after {
+            content: '';
+            height: 3px;
+            width: 0%;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.5s ease; 
+        }
+
+        .menu ul li:hover::after {
+            width: 100%;
+        }
+
+    
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url(pics/kuromi.jpg);
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            min-height: 100vh; 
+            padding: 0 5vw;
+            padding-top: 100px;
+        }
+
+        .about-us {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); 
+            max-width: 800px;
+            padding: 40px; 
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out; 
+            backdrop-filter: blur(5px); 
+            margin-top: 80px; 
+           margin-bottom: 60px;
+        }
+
+        
+        .about-us h1 {
+            font-size: 3.5em; 
+            margin-bottom: 20px; 
+            font-weight: bold;
+            color: #f490d5;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative; 
+        }
+
+        .about-us h1::after {
+            content: '';
+            display: block;
+            width: 80px; 
+            height: 4px;
+            background: #f490d5;
+            margin: 10px auto; 
+            border-radius: 5px; 
+        }
+
+        
+        .about-us p {
+            font-size: 1.2em;
+            margin: 20px 0; 
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0.9; 
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <img src="logo.png" alt="Logo" class="logo">
+        <ul>
+            <li><a href="Geroche-FinalPerformance.html">Home</a></li>
+            <li><a href="mikami.html">Contact Us</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="bio.html">Biography</a></li>
+        </ul>
+    </div>
+    
+    <div class="about-us">
+        <h1>About Mikami's Gallery</h1>
+        <p>Welcome to Mikami's Gallery, a personal collection of artworks created with passion and dedication. 
+           What began as a creative outlet during the pandemic has blossomed into a gallery that celebrates both traditional 
+           and digital art forms. Each piece tells a story, reflecting a journey of growth, experimentation, and a deep love for the arts.</p>
+        <p>At Mikami's Gallery, you’ll find a fusion of styles, ranging from delicate hand-drawn sketches to vibrant, digital designs. 
+           Whether you're a fellow artist, art enthusiast, or someone looking to explore creative expressions, we invite you to experience 
+           the beauty and depth of Mikami's artistic journey.</p>
+        <p>Thank you for visiting, and we hope our work resonates with you!</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+Imports System.Data.OleDb
+Imports System.Runtime.Remoting.Contexts
+
+Public Class Form1
+    Dim conn As New OleDbConnection("Provider = Microsoft.Jet.OLEDB.4.0;Data Source=C:\Users\HP\formsdatabase1.mdb")
+    Dim dr As OleDbDataReader
+    Private Sub Login_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles Login.LinkClicked
+        Form2.Show()
+        Me.Hide()
+
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        Try
+            conn.Open()
+
+            ' Check if the user already exists
+            Dim checkCmd As New OleDbCommand("SELECT COUNT(*) FROM Userdb WHERE [user]=? OR [email]=?", conn)
+            checkCmd.Parameters.AddWithValue("?", txtUsername.Text)
+            checkCmd.Parameters.AddWithValue("?", txtEmail.Text)
+
+            Dim exists As Integer = CInt(checkCmd.ExecuteScalar())
+            If exists > 0 Then
+                MsgBox("Username or Email already exists.")
+            Else
+                ' Insert new user
+                Dim insertCmd As New OleDbCommand("INSERT INTO Userdb ([User], [Pass], [Email]) VALUES (?, ?, ?)", conn)
+                insertCmd.Parameters.AddWithValue("?", txtUsername.Text)
+                insertCmd.Parameters.AddWithValue("?", txtPassword.Text)
+                insertCmd.Parameters.AddWithValue("?", txtEmail.Text)
+
+
+                insertCmd.ExecuteNonQuery()
+                MsgBox("Registration successful.")
+            End If
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message)
+
+        Finally
+            If conn.State = ConnectionState.Open Then conn.Close()
+        End Try
+
+
+    End Sub
+End Class

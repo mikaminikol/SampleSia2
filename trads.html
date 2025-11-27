@@ -1,0 +1,148 @@
+<div class="grid-container">
+    <!-- Anime Slider -->
+    <div class="slider-container">
+        <div class="slide-title">ANIME</div>
+        <div class="slider" id="slider1">
+            <div class="slide">
+                <img src="image/home/slider/ani1.jpg" alt="Game/Anime 1">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/ani2.jpg" alt="Game/Anime 1">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/ani3.jpeg" alt="Game/Anime 1">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/ani4.jpg" alt="Game/Anime 2">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/ani5.jpg" alt="Game/Anime 3">
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="button" id="prevBtn1">&lt;</button>
+            <button class="button" id="nextBtn1">&gt;</button>
+        </div>
+    </div>
+
+    <!-- Movie Slider -->
+    <div class="slider-container">
+        <div class="slide-title">MOVIE</div>
+        <div class="slider" id="slider2">
+            <div class="slide">
+                <img src="image/home/slider/mov1.jpg" alt="Game/Anime 4">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/mov2.jpg" alt="Game/Anime 4">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/mov3.jpg" alt="Game/Anime 4">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/mov4.jpg" alt="Game/Anime 5">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/mov5.jpg" alt="Game/Anime 6">
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="button" id="prevBtn2">&lt;</button>
+            <button class="button" id="nextBtn2">&gt;</button>
+        </div>
+    </div>
+
+    <!-- Games Slider -->
+    <div class="slider-container">
+        <div class="slide-title">GAMES</div>
+        <div class="slider" id="slider3">
+            <div class="slide">
+                <img src="image/home/slider/g1.jpg" alt="Game/Anime 7">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/g2.png" alt="Game/Anime 8">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/g3.jpg" alt="Game/Anime 9">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/g4.jpg" alt="Game/Anime 8">
+            </div>
+            <div class="slide">
+                <img src="image/home/slider/g5.jpg" alt="Game/Anime 9">
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="button" id="prevBtn3">&lt;</button>
+            <button class="button" id="nextBtn3">&gt;</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 90vw;
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 0 10px;
+}
+
+.slider-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid white;
+    border-radius: 10px;
+    background-color: #b7a5d1;
+    text-align: center;
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 100%;
+}
+
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    height: calc(100% - 30px);
+}
+
+.slide img {
+    margin: 0;
+    height: 90%;
+    width: 50%;
+    border-radius: 10px;
+}
+
+.slide-title {
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.buttons {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.button {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.button:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+</style>

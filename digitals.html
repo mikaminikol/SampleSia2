@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traditional Arts Gallery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('pics/kuromi.jpg');
+            background-size: cover;
+            color: white;
+            position: relative; 
+        }
+
+        .title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #f490d5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            animation: slideIn 0.7s ease-in-out; 
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .slider-container {
+            width: 80%;
+            max-width: 800px;
+            height: 500px;
+            overflow: hidden; 
+            position: relative;
+            border: 2px solid white;
+            border-radius: 20px;
+            background-color: rgba(238, 210, 230, 0.9);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+            width: 100%;
+        }
+
+            @keyframes slideFade {
+        0% {
+            opacity: 0;
+            transform: translateX(-20%);
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        }
+
+        .slide {
+            display: flex;
+            width: 100%;
+            flex-shrink: 0;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            animation: slideFade 0.5s ease-in-out; 
+        }
+
+        .slide img {
+            max-width: 45%; 
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer; 
+            
+        }
+
+        .description {
+            width: 45%;
+            font-size: 1.2em;
+            color: #262525;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .description:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+        .buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+            transform: translateY(-50%);
+        }
+
+        .button {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: rgba(255, 255, 255, 1);
+            transform: scale(1.1);
+        }
+
+        
+        .back-button {
+            position: relative;
+            display: inline-block;
+            width: 15vw;
+            max-width: 200px;
+            padding: 1em 0;
+            margin: 2vh 1vw;
+            border-radius: 25px;
+            font-weight: bold;
+            border: 2px solid #f490d5;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            overflow: hidden;
+            z-index: 1;
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+
+        .back-button span {
+            position: absolute;
+            background: #f490d5;
+            height: 100%;
+            width: 0;
+            border-radius: 25px;
+            left: 0;
+            bottom: 0;
+            z-index: -1;
+            transition: width 0.5s ease; 
+        }
+
+        .back-button:hover span {
+            width: 100%; 
+        }
+
+        .back-button:hover {
+            border: none;
+            color: #262525; 
+            background-color: #f490d5; 
+        }
+
+       
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px;
+            background-color: #f490d5;
+            border: none;
+            color: white;
+            font-size: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn:hover {
+            background-color: #d280b5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Title for the Slider -->
+    <div class="title"><h2>Digital Arts</h2></div>
+
+    <!-- Slider Container -->
+    <div class="slider-container">
+        <div class="slider" id="slider1">
+            <!-- Slide 1 -->
+            <div class="slide">
+                <img src="pics/digi1.jpg" alt="Image 1">
+                <div class="description"><i><strong>"Nanno"</i></strong><br><br> ibisPaint on phone.<br><br> 2021</div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <img src="pics/digi4.jpg" alt="Image 2">
+                <div class="description"><i><strong>"The Dream"</i></strong><br><br> ibisPaint on phone.<br><br> 2022</div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <img src="pics/digi5.jpg" alt="Image 3">
+                <div class="description"><i><strong>"Me and My Friend and Was Friend"</i></strong><br><br> ibisPaint on phone.<br><br> 202</div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <img src="pics/digi9.jpg" alt="Image 4">
+                <div class="description"><i><strong>"National Heroes' Day"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2023</div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <img src="pics/digi7.jpg" alt="Image 5">
+                <div class="description"><i><strong>"Eyes of Heaven"</i></strong><br><br> ibisPaint on phone.<br><br> 2021</div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide">
+                <img src="pics/digi3.jpg" alt="Image 6">
+                <div class="description"><i><strong>"Cool"</i></strong><br><br> ibisPaint on phone.<br><br> 2021</div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide">
+                <img src="pics/digi8.jpg" alt="Image 7">
+                <div class="description"><i><strong>"Himaa's DTYs"</i></strong><br><br> ibisPaint on phone.<br><br> 2022</div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide">
+                <img src="pics/ayow.png" alt="Image 8">
+                <div class="description"><i><strong>"Tally"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2022</div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide">
+                <img src="pics/arttrade1.png" alt="Image 9">
+                <div class="description"><i><strong>"Mau"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2023</div>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="slide">
+                <img src="pics/dame.jpg" alt="Image 10">
+                <div class="description"><i><strong>"Dame"</i></strong><br><br>Clip Studio Paint on laptop.<br><br> 2022</div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="slide">
+                <img src="pics/GF1.png" alt="Image 11">
+                <div class="description"><i><strong>"GemFourth"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2023</div>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="slide">
+                <img src="pics/glfim2.png" alt="Image 12">
+                <div class="description"><i><strong>"Bound to Falling In Love"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2022</div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="slide">
+                <img src="pics/permission1.png" alt="Image 13">
+                <div class="description"><i><strong>"Permission"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2023</div>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="slide">
+                <img src="pics/srtula1.png" alt="Image 14">
+                <div class="description"><i><strong>"Paglisan"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2023</div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="slide">
+                <img src="pics/src.png" alt="Image 15">
+                <div class="description"><i><strong>"Dilemma"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2024</div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="slide">
+                <img src="pics/esar2.png" alt="Image 16">
+                <div class="description"><i><strong>"All eyes on ME"</i></strong><br><br> Clip Studio Paint on laptop.<br><br> 2024</div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="buttons">
+            <button class="button" id="prevBtn" style="left: 10px;">&lt;</button>
+            <button class="button" id="nextBtn" style="right: 10px;">&gt;</button>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <button class="back-button" onclick="window.location.href='Geroche-FinalPerformance.html'">Back to Home</button>
+
+    <!-- Overlay for Fullscreen Image -->
+    <div class="overlay" id="overlay">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <img id="fullImage" src="" alt="Fullscreen Image">
+    </div>
+
+    <script>
+        const slider = document.getElementById('slider1');
+        const slides = slider.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const overlay = document.getElementById('overlay');
+        const fullImage = document.getElementById('fullImage');
+        const closeBtn = document.getElementById('closeBtn');
+
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            slider.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex === 0) ? slides.length - 1 : currentIndex - 1;
+            showSlide(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex === slides.length - 1) ? 0 : currentIndex + 1;
+            showSlide(currentIndex);
+        });
+
+        // Add click event to images to show overlay
+        slides.forEach(slide => {
+            const img = slide.querySelector('img');
+            img.addEventListener('click', () => {
+                fullImage.src = img.src; // Set the source of the fullscreen image
+                overlay.style.display = 'flex'; // Show the overlay
+            });
+        });
+
+        // Close overlay event
+        closeBtn.addEventListener('click', () => {
+            overlay.style.display = 'none'; // Hide the overlay
+        });
+
+        // Hide overlay when clicking outside the image
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) {
+                overlay.style.display = 'none'; // Hide the overlay
+            }
+        });
+    </script>
+
+</body>
+</html>

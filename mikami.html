@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+        body {
+            margin-top: 100px;
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url(pics/kuromi.jpg);
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333; 
+        }
+
+        table {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #000000; 
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #f1abcd; 
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        label {
+            color: #333; 
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc; 
+            border-radius: 10px;
+            background-color: #f2f2f2; 
+        }
+
+        input[type="submit"] {
+            background-color: #e1cdfc; 
+            color: #333; 
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ccb3ed; 
+        }
+
+        .ans {
+            display: none; 
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: 10px;
+            width: 30%; 
+            margin: 20px auto; 
+            padding: 10px;
+            color: #333;
+            background-color: #ffffff; 
+            text-align: left;
+        }
+
+        p {
+            margin: auto;
+            color: #333;
+            text-align: center;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        
+        .menu {
+            width: 100%;
+            height: 100px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1% 4%; 
+            background-color: #f490d5;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            z-index: 1000; 
+            padding: 1% 2%;
+        }
+
+        .logo {
+            width: 6%; 
+            max-width: 80px;
+            cursor: pointer;
+        }
+
+        .menu ul {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px; 
+            flex-wrap: wrap;
+        }
+
+        .menu ul li {
+            list-style: none;
+            position: relative;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            color: white;
+            text-transform: uppercase;
+            padding: 0.5em 1em;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu ul li a:hover {
+            color: #000;
+        }
+
+        .menu ul li::after {
+            content: '';
+            height: 3px;
+            width: 0%;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            transition: width 0.5s ease;
+        }
+
+        .menu ul li:hover::after {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <img src="logo.png" alt="Logo" class="logo">
+        <ul>
+            <li><a href="Geroche-FinalPerformance.html">Home</a></li>
+            <li><a href="mikami.html">Contact Us</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="bio.html">Biography</a></li>
+        </ul>
+    </div>
+
+    <form id="contactForm">
+        <table>
+            <tr>
+                <th colspan="2"><h1>Contact Me!</h1></th>
+            </tr>
+            <tr>
+                <td><label for="name">Name:</label></td>
+                <td><input type="text" id="name" name="name"></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" id="email" name="email"></td>
+            </tr>
+            <tr>
+                <td><label for="message">Message:</label></td>
+                <td><textarea id="message" name="message"></textarea></td>
+            </tr>
+            <tr>
+                <td colspan="2"><center><input type="submit" id="Submit" value="Send Message"></center></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <video controls loop muted width="400" height="250">
+                        <source src="videos/vidkuromi.mp4" type="video/mp4">
+                    </video>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="ans">
+        <p id="otp1"></p>
+        <p id="otp2"></p>
+        <p id="otp3"></p>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !message) {
+                alert("Please fill out all fields before submitting.");
+                return;
+            }
+
+            document.getElementById('otp1').textContent = "Name: " + name;
+            document.getElementById('otp2').textContent = "Email: " + email;
+            document.getElementById('otp3').textContent = "Message: " + message;
+
+            
+            const outputDiv = document.querySelector('.ans');
+            outputDiv.style.display = 'block'; 
+
+            alert("Submitted Successfully!");
+
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        });
+    </script>
+</body>
+</html>

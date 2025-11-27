@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System</title>
+  <style>
+   
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    
+    .container {
+      max-width: 800px;
+      width: 90%;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+      height: 90vh;
+      position: relative;
+    }
+
+    
+    .header {
+    
+      top: 0;
+      background-color: #ffffff;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      color: #dd68a8;
+      font-size: 24px;
+      z-index: 10;
+      font-style: bold;
+      
+    }
+
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="number"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    
+    button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    #productForm button {
+      background-color: #ea87bd;
+      color: #ffffff;
+    }
+
+    #productForm button:hover {
+      background-color: #dd68a8;
+    }
+
+    
+    .output-actions button {
+      background-color: #ea87bd;
+      color: #ffffff;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      transition: background-color 0.3s;
+      cursor: pointer;
+      width: 100%; 
+      margin-bottom: 10px;
+    }
+
+    .output-actions button:hover {
+      background-color: #dd68a8;
+    }
+
+    
+    .output {
+      margin-top: 20px;
+    }
+
+    .product-item {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .product-item h3 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .product-item p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    
+    .alert {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">Inventory Management System</div>
+    <form id="productForm">
+      <label for="productId">Product ID:</label>
+      <input type="text" id="productId" required>
+      
+      <label for="productName">Product Name:</label>
+      <input type="text" id="productName" required>
+      
+      <label for="productPrice">Product Price:</label>
+      <input type="number" id="productPrice" step="0.01" required>
+      
+      <label for="productQuantity">Product Quantity:</label>
+      <input type="number" id="productQuantity" required>
+      
+      <button type="button" onclick="inventorySystem.addProduct()">Add Product</button>
+    </form>
+
+    <div class="output-actions">
+        <button onclick="inventorySystem.updateProduct()">Update Product</button>
+        <button onclick="inventorySystem.deleteProduct()">Delete Product</button>
+      <button onclick="inventorySystem.displayProducts()">Display All Products</button>
+      <button onclick="inventorySystem.calculateTotalValue()">Calculate Total Inventory Value</button>
+      <button onclick="inventorySystem.searchProduct()">Search Product</button>
+     
+
+    </div>
+
+    <div id="productOutput" class="output"></div>
+  </div>
+
+
+  <script>
+    // JavaScript 
+    const inventorySystem = {
+      products: {},
+
+      addProduct() {
+        const id = document.getElementById("productId").value;
+        const name = document.getElementById("productName").value;
+        const price = parseFloat(document.getElementById("productPrice").value);
+        const quantity = parseInt(document.getElementById("productQuantity").value);
+
+        if (!id || !name || isNaN(price) || isNaN(quantity)) {
+          alert("Please enter valid product details.");
+          return;
+        }
+
+        this.products[id] = { id, name, price, quantity };
+        alert("Product added successfully!");
+        this.clearForm();
+        this.displayProducts();
+      },
+
+      updateProduct() {
+        const id = prompt("Enter the product ID to update:");
+        if (!this.products[id]) {
+          alert("Product not found.");
+          return;
+        }
+
+        const newPrice = parseFloat(prompt("Enter the new price:"));
+        const newQuantity = parseInt(prompt("Enter the new quantity:"));
+
+        if (!isNaN(newPrice)) {
+          this.products[id].price = newPrice;
+        }
+        if (!isNaN(newQuantity)) {
+          this.products[id].quantity = newQuantity;
+        }
+
+        alert(`Product with ID ${id} has been updated.`);
+        this.displayProducts();
+      },
+
+      deleteProduct() {
+        const id = prompt("Enter the product ID to delete:");
+        if (this.products[id]) {
+          delete this.products[id];
+          alert("Product deleted successfully.");
+          this.displayProducts();
+        } else {
+          alert("Product not found.");
+        }
+      },
+
+      displayProducts() {
+        const output = document.getElementById("productOutput");
+        output.innerHTML = "<h3>Inventory:</h3>";
+
+        if (Object.keys(this.products).length === 0) {
+          output.innerHTML += "<p>No products in inventory.</p>";
+        } else {
+          Object.entries(this.products).forEach(([id, product]) => {
+            output.innerHTML += `
+              <div class="product-item">
+                <h3>${product.name} (ID: ${product.id})</h3>
+                <p>Price: ${product.price.toFixed(2)}</p>
+                <p>Quantity: ${product.quantity}</p>
+              </div>`;
+          });
+        }
+      },
+
+      calculateTotalValue() {
+        let totalValue = 0;
+        Object.values(this.products).forEach(product => {
+          totalValue += product.price * product.quantity;
+        });
+        alert(`Total Inventory Value: ${totalValue.toFixed(2)}`);
+      },
+
+      searchProduct() {
+        const searchTerm = prompt("Enter product name or ID to search:");
+        const output = document.getElementById("productOutput");
+        output.innerHTML = "<h3>Search Result:</h3>";
+
+        const product = this.products[searchTerm] || 
+                        Object.values(this.products).find(item => item.name.toLowerCase() === searchTerm.toLowerCase());
+
+        if (product) {
+          output.innerHTML += `
+            <div class="product-item">
+              <h3>${product.name} (ID: ${product.id})</h3>
+              <p>Price: ${product.price.toFixed(2)}</p>
+              <p>Quantity: ${product.quantity}</p>
+            </div>`;
+        } else {
+          output.innerHTML += "<p>Product not found.</p>";
+        }
+      },
+
+      clearForm() {
+        document.getElementById("productForm").reset();
+      }
+    };
+  </script>
+
+</body>
+</html>

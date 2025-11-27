@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biography</title>
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap'); 
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin-top: 100px;
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url(pics/kuromi.jpg);
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Navigation Bar Styling */
+        .navbar {
+            width: 100%;
+            height: 100px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1% 4%; 
+            background-color: #f490d5;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: fixed; 
+            top: 0; 
+            left: 0;
+            z-index: 1000; 
+            padding: 1% 2%;
+        }
+
+        .logo {
+            width: 6%; 
+            max-width: 80px; 
+            cursor: pointer;
+        }
+
+        .navbar ul {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px; 
+            flex-wrap: wrap;
+        }
+
+        .navbar ul li {
+            list-style: none;
+            position: relative;
+        }
+
+        .navbar ul li a {
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            text-transform: uppercase;
+            padding: 0.5em 1em;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #000; 
+        }
+
+        .navbar ul li::after {
+            content: '';
+            height: 3px;
+            width: 0;
+            background: white;
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            transition: 0.5s;
+        }
+
+        .navbar ul li:hover::after {
+            width: 100%;
+        }
+
+        /* Container for the entire biography */
+        .container {
+            background-color: #2a2a2a;
+            width: 70%;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            margin: 50px auto;
+            flex: 1;
+            opacity: 0.95; 
+            animation: fadeIn 1.5s ease-in-out; 
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Section */
+        .profile-header {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .profile-pic {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            margin-right: 20px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .text {
+            font-size: 24px;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f490d5;
+        }
+
+        .quote {
+            color: #aaa;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .stats:hover {
+            transform: scale(1.02); /* Add scaling effect on hover */
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .value {
+            margin-top: 5px;
+            color: #f490d5;
+            font-size: 1.2em; /* Slightly larger for emphasis */
+        }
+
+        /* Content section styling */
+        .content {
+            font-size: 20px;
+            background-color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Motivation and Skills Bars */
+        .bar-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .bar-item {
+            width: 32%;
+        }
+
+        .slider {
+            background-color: #ffffff;
+            border-radius: 5px;
+            height: 10px;
+            margin-top: 5px;
+            position: relative;
+        }
+
+        .slider div {
+            height: 10px;
+            background-color: #f490d5;
+            border-radius: 5px;
+        }
+
+        /* Bio Section */
+        .bio {
+            font-style: italic;
+            background-color: #444;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 22px;
+            color: #f490d5;
+            margin-bottom: 10px;
+            text-align: left; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <img src="logo.png" alt="Logo" class="logo">
+        <ul>
+            <li><a href="Geroche-FinalPerformance.html">Home</a></li>
+            <li><a href="mikami.html">Contact Us</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="bio.html">Biography</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <!-- Profile Header Section -->
+        <div class="profile-header">
+            <img src="mikapic.jpg" alt="Profile Picture" class="profile-pic">
+            <div class="text">
+                <div class="name">Mecah May Nicole R. Geroche</div>
+                <div class="quote">"My Biography"</div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="label">Age</div>
+                <div class="value">19</div>
+            </div>
+            <div class="stat-item">
+                <div class="label">Status</div>
+                <div class="value">Taken for granted</div>
+            </div>
+            <div class="stat-item">
+                <div class="label">Education</div>
+                <div class="value">BSIT Undergraduate</div>
+            </div>
+            <div class="stat-item">
+                <div class="label">Occupation</div>
+                <div class="value">Student</div>
+            </div>
+            <div class="stat-item">
+                <div class="label">Address</div>
+                <div class="value">Bahay, Sibonga, Cebu</div>
+            </div>
+        </div>
+
+        <!-- Personality Section -->
+        <div class="section">
+            <div class="section-title">Personality</div>
+            <div class="content">
+                - Cheerful, Shy, Active, Fast-learner but forgetful
+            </div>
+        </div>
+
+        <!-- Goals Section -->
+        <div class="section">
+            <div class="section-title">Goals</div>
+            <div class="content">
+                - To finish my studies and be financially stable enough.
+            </div>
+        </div>
+
+        <!-- Hobbies Section -->
+        <div class="section">
+            <div class="section-title">Hobbies</div>
+            <div class="content">
+                - Listening to music.<br>
+                - Drawing.<br>
+                - Reading.
+            </div>
+        </div>
+
+        <!-- Weaknesses Section -->
+        <div class="section">
+            <div class="section-title">Weaknesses</div>
+            <div class="bar-container">
+                <div class="bar-item">
+                    <div class="label">Easily distracted</div>
+                    <div class="slider"><div style="width: 70%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="label">Easily tired</div>
+                    <div class="slider"><div style="width: 50%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="label">Laziness</div>
+                    <div class="slider"><div style="width: 90%;"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strengths Section -->
+        <div class="section">
+            <div class="section-title">Strengths</div>
+            <div class="bar-container">
+                <div class="bar-item">
+                    <div class="label">Can work under pressure</div>
+                    <div class="slider"><div style="width: 80%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="label">Fast-learner</div>
+                    <div class="slider"><div style="width: 70%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="label">Flexible</div>
+                    <div class="slider"><div style="width: 50%;"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio Section -->
+        <div class="bio">
+            "Be positive always."
+        </div>
+    </div>
+
+</body>
+</html>
